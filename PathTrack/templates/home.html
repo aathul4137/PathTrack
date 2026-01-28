@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Airport Route Manager</h1>
+
+<div class="card">
+    <h2>Add New Airport Route</h2>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            {{ form.as_p }}
+        </div>
+        <button type="submit" class="btn">Add Route</button>
+    </form>
+</div>
+
+<div class="card">
+    <h2>Recent Routes</h2>
+    {% if routes %}
+        {% for route in routes %}
+        <div class="route-item">
+            <strong>{{ route.source.code }}</strong> → 
+            <strong>{{ route.destination.code }}</strong> | 
+            Position: {{ route.get_position_display }} | 
+            Duration: {{ route.duration }} minutes
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>No routes added yet.</p>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h2>Quick Actions</h2>
+    <p>
+        <a href="{% url 'nth_node' %}" class="btn">Find Nth Node</a>
+        <a href="{% url 'longest' %}" class="btn">Find Longest Node</a>
+        <a href="{% url 'shortest_between' %}" class="btn">Find Shortest Between Airports</a>
+    </p>
+</div>
+{% endblock %}

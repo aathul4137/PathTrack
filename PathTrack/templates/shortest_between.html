@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Shortest Node Between Two Airports</h1>
+
+<div class="card">
+    <h2>Search Form</h2>
+    <form method="get">
+        <div class="form-group">
+            <label for="airport1">First Airport:</label>
+            <input type="text" name="airport1" id="airport1" value="{{ request.GET.airport1 }}" 
+                   placeholder="e.g., A" maxlength="3" style="text-transform: uppercase;">
+            
+            <label for="airport2">Second Airport:</label>
+            <input type="text" name="airport2" id="airport2" value="{{ request.GET.airport2 }}" 
+                   placeholder="e.g., B" maxlength="3" style="text-transform: uppercase;">
+        </div>
+        <button type="submit" class="btn">Find Shortest</button>
+    </form>
+    
+    <h3>Available Airports:</h3>
+    <p>
+        {% for airport in airports %}
+            {{ airport.code }}{% if not forloop.last %}, {% endif %}
+        {% empty %}
+            No airports available
+        {% endfor %}
+    </p>
+</div>
+
+{% if shortest_route %}
+<div class="card result">
+    <h2>Shortest Route Found</h2>
+    <div class="route-item" style="background: #d4edda;">
+        <h3>Shortest Route</h3>
+        <p><strong>Route:</strong> {{ shortest_route.source.code }} → {{ shortest_route.destination.code }}</p>
+        <p><strong>Position:</strong> {{ shortest_route.get_position_display }}</p>
+        <p><strong>Duration:</strong> {{ shortest_route.duration }} minutes</p>
+    </div>
+    
+    {% if all_routes_between|length > 1 %}
+    <h3>All Routes Between These Airports (sorted by duration):</h3>
+    {% for route in all_routes_between %}
+    <div class="route-item">
+        <p><strong>#{{ forloop.counter }}:</strong> 
+           {{ route.source.code }} → {{ route.destination.code }} | 
+           Position: {{ route.get_position_display }} | 
+           Duration: {{ route.duration }} minutes
+        </p>
+    </div>
+    {% endfor %}
+    {% endif %}
+</div>
+{% elif request.GET.airport1 and request.GET.airport2 %}
+<div class="card error">
+    <p>No routes found between {{ request.GET.airport1|upper }} and {{ request.GET.airport2|upper }}</p>
+</div>
+{% endif %}
+
+<a href="{% url 'home' %}" class="btn">Back to Home</a>
+{% endblock %}

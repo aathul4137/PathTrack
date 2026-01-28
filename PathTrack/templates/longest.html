@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Longest Node Based on Duration</h1>
+
+{% if longest_routes %}
+<div class="card result">
+    <h2>Longest Route(s)</h2>
+    <p><strong>Maximum Duration:</strong> {{ max_duration }} minutes</p>
+    <p><strong>Number of routes with this duration:</strong> {{ longest_routes|length }}</p>
+    
+    {% for route in longest_routes %}
+    <div class="route-item" style="background: #ffeaa7;">
+        <h3>Route {{ forloop.counter }}</h3>
+        <p><strong>From:</strong> {{ route.source.code }} ({{ route.source.name }})</p>
+        <p><strong>To:</strong> {{ route.destination.code }} ({{ route.destination.name }})</p>
+        <p><strong>Position:</strong> {{ route.get_position_display }}</p>
+        <p><strong>Duration:</strong> {{ route.duration }} minutes</p>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="card">
+    <p>No routes available to determine longest node.</p>
+</div>
+{% endif %}
+
+<a href="{% url 'home' %}" class="btn">Back to Home</a>
+{% endblock %}

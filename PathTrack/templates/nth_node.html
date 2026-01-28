@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Find Nth Left or Right Node</h1>
+
+<div class="card">
+    <h2>Search Form</h2>
+    <form method="get">
+        <div class="form-group">
+            {{ form.as_p }}
+        </div>
+        <button type="submit" class="btn">Search</button>
+    </form>
+</div>
+
+{% if nth_node %}
+<div class="card result">
+    <h2>Result for Nth Node (N={{ request.GET.N }})</h2>
+    <p>Total nodes matching criteria: {{ total_nodes }}</p>
+    <div class="route-item" style="background: #e7f3ff;">
+        <h3>Node Found:</h3>
+        <p><strong>Route:</strong> {{ nth_node.source.code }} → {{ nth_node.destination.code }}</p>
+        <p><strong>Position:</strong> {{ nth_node.get_position_display }}</p>
+        <p><strong>Duration:</strong> {{ nth_node.duration }} minutes</p>
+    </div>
+</div>
+{% elif request.GET and total_nodes == 0 %}
+<div class="card error">
+    <p>No routes found matching your criteria.</p>
+</div>
+{% elif request.GET and request.GET.N|add:"0" > total_nodes %}
+<div class="card error">
+    <p>Error: Requested node {{ request.GET.N }} exceeds total available nodes ({{ total_nodes }})</p>
+</div>
+{% endif %}
+
+<a href="{% url 'home' %}" class="btn">Back to Home</a>
+{% endblock %}

@@ -1,9 +1,9 @@
-**Overview**
+**Overview:**
 This is a Django web application for managing airport routes, allowing users to:
-Add routes between airports (with position: left/right/straight)
-Find the Nth left/right node in routes
-Find the longest route based on duration
-Find the shortest route between two airports
+Add routes between airports (with position: left/right/straight),
+Find the Nth left/right node in routes,
+Find the longest route based on duration,
+Find the shortest route between two airports.
 
 Users can add routes from one airport to another with a direction and travel time.
 Each airport is identified using a short unique code like A, B, or C.
